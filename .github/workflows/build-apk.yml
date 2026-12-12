@@ -22,7 +22,7 @@ jobs:
           java-version: '17'
 
       - name: Run unit tests
-        run: ./tools/run-tests.sh
+        run: bash tools/run-tests.sh
 
       - name: Install Android build-tools and platform
         run: |
@@ -32,9 +32,7 @@ jobs:
           "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34"
 
       - name: Build APK
-        run: |
-          chmod +x build.sh
-          ./build.sh
+        run: bash build.sh
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
