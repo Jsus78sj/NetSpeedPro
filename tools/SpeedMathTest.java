@@ -82,6 +82,18 @@ public class SpeedMathTest {
         check("notification text is download only", n.equals("\u2193 125 KB/s")
                 && !n.contains("\u2191") && !n.toLowerCase().contains("upload"), n);
 
+        // 10. Compact status-bar icon formatting.
+        check("icon: zero is 0 K/s", Fmt.statusValue(0).equals("0")
+                && Fmt.statusUnit(0).equals("K/s"), Fmt.statusValue(0) + Fmt.statusUnit(0));
+        check("icon: 125 K/s", Fmt.statusValue(125 * KB).equals("125")
+                && Fmt.statusUnit(125 * KB).equals("K/s"), Fmt.statusValue(125 * KB));
+        check("icon: sub-100 KB keeps one decimal", Fmt.statusValue(45 * KB + 512).equals("45.5"),
+                Fmt.statusValue(45 * KB + 512));
+        check("icon: 2.4 M/s", Fmt.statusValue((long) (2.44 * MB)).equals("2.4")
+                && Fmt.statusUnit((long) (2.44 * MB)).equals("M/s"), Fmt.statusValue((long) (2.44 * MB)));
+        check("icon: 3-digit MB rounds", Fmt.statusValue(150L * MB).equals("150"),
+                Fmt.statusValue(150L * MB));
+
         System.out.println("\n" + pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

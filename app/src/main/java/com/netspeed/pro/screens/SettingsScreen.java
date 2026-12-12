@@ -25,7 +25,7 @@ public class SettingsScreen {
     private final ScrollView scroll;
     private final LinearLayout content;
 
-    private PremiumSwitch monitorSwitch, notifySwitch;
+    private PremiumSwitch monitorSwitch, notifySwitch, statusIconSwitch;
     private TextView[] segs;
     private final int[] intervals = {1000, 2000, 3000};
 
@@ -59,7 +59,7 @@ public class SettingsScreen {
         content.addView(card(notifyCard(), 14));
         content.addView(card(dataCard(), 14));
         content.addView(card(aboutCard(), 14));
-        content.addView(footer(), 18);
+        content.addView(card(footer(), 18));
         refresh();
     }
 
@@ -148,6 +148,18 @@ public class SettingsScreen {
         row.addView(notifySwitch);
         box.addView(row, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        box.addView(Ui.hairline(c), hairlineTop(16));
+
+        LinearLayout iconRow = Ui.row(c);
+        LinearLayout iconText = Ui.col(c);
+        iconText.addView(Ui.text(c, "Speed in status bar", 13f, Ui.TEXT, Ui.medium()));
+        iconText.addView(Ui.text(c, "Live number replaces the arrow icon", 10.5f, Ui.FAINT, Ui.regular()));
+        iconRow.addView(iconText, Ui.lp(0, -2, 1f));
+        statusIconSwitch = new PremiumSwitch(c);
+        statusIconSwitch.setOnChange(v -> host.setStatusIconEnabled(v));
+        iconRow.addView(statusIconSwitch);
+        box.addView(iconRow, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         LinearLayout preview = Ui.col(c);
         preview.setBackground(Ui.strokeRound(0x4D05070F, 0x1FFFFFFF, 16, 0.9f));
         preview.setPadding(Ui.dp(14), Ui.dp(12), Ui.dp(14), Ui.dp(12));
@@ -220,7 +232,7 @@ public class SettingsScreen {
         LinearLayout box = Ui.col(c);
         box.addView(Ui.label(c, "ABOUT", 10f, Ui.DIM));
         box.addView(Ui.spacer(c, 12));
-        box.addView(infoRow("Version", "1.0.0"));
+        box.addView(infoRow("Version", MainActivity.VERSION));
         box.addView(infoRow("Build", MainActivity.BUILD));
         box.addView(infoRow("Measurement", "Android TrafficStats"));
         box.addView(infoRow("Privacy", "Nothing leaves the device"));
@@ -265,6 +277,7 @@ public class SettingsScreen {
     public void refresh() {
         if (monitorSwitch != null) monitorSwitch.setChecked(Prefs.monitorOn(c), false);
         if (notifySwitch != null) notifySwitch.setChecked(Prefs.notifyOn(c), false);
+        if (statusIconSwitch != null) statusIconSwitch.setChecked(Prefs.statusIconOn(c), false);
         int ms = Prefs.intervalMs(c);
         int idx = ms >= 3000 ? 2 : ms >= 2000 ? 1 : 0;
         if (segs != null) paintSegment(idx);

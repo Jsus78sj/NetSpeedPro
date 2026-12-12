@@ -17,6 +17,7 @@ import com.netspeed.pro.R;
 import com.netspeed.pro.core.Fmt;
 import com.netspeed.pro.core.Prefs;
 import com.netspeed.pro.core.SpeedMonitor;
+import com.netspeed.pro.ui.StatusIcon;
 
 /**
  * Keeps the sampler alive and shows the live download speed in the status bar.
@@ -111,8 +112,12 @@ public class SpeedService extends Service implements SpeedMonitor.Listener {
         Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(this, CHANNEL_ID)
                 : new Notification.Builder(this);
-        b.setSmallIcon(R.drawable.ic_stat_speed)
-                .setContentTitle("NetSpeed Pro")
+        if (Prefs.statusIconOn(this)) {
+            b.setSmallIcon(StatusIcon.iconFor(Fmt.statusValue(downBps), Fmt.statusUnit(downBps)));
+        } else {
+            b.setSmallIcon(R.drawable.ic_stat_speed);
+        }
+        b.setContentTitle("NetSpeed Pro")
                 .setContentText(Fmt.notifDownload(downBps))
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)

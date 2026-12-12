@@ -61,7 +61,7 @@ public class DashboardScreen {
         content.addView(card(chartCard(), 14));
         content.addView(card(todayCard(), 14));
         content.addView(card(connectionCard(), 14));
-        content.addView(footer(), 20);
+        content.addView(footer(), marginTop(ViewGroup.LayoutParams.MATCH_PARENT, 20, 0));
     }
 
     private View header() {

@@ -32,6 +32,23 @@ public final class Fmt {
         return bps / 1024.0 >= 1024.0 ? "MB/s" : "KB/s";
     }
 
+    /** Compact number for the status-bar icon: "125", "2.4", "0". */
+    public static String statusValue(double bps) {
+        if (bps <= 0.5) return "0";
+        double kb = bps / 1024.0;
+        if (kb >= 1024.0) {
+            double mb = kb / 1024.0;
+            return mb >= 100 ? String.valueOf(Math.round(mb)) : trim(mb, 1);
+        }
+        if (kb >= 100.0) return String.valueOf(Math.round(kb));
+        return trim(kb, 1);
+    }
+
+    /** Compact unit for the status-bar icon: "K/s" or "M/s". */
+    public static String statusUnit(double bps) {
+        return bps / 1024.0 >= 1024.0 ? "M/s" : "K/s";
+    }
+
     /** "↓ 125 KB/s" - download only, used by the notification. */
     public static String notifDownload(double bps) {
         return "\u2193 " + speed(bps);

@@ -24,7 +24,8 @@ import com.netspeed.pro.ui.Ui;
 
 public class MainActivity extends Activity implements SpeedMonitor.Listener {
 
-    public static final String BUILD = "1.0.0 (2026.12.13)";
+    public static final String VERSION = "1.1.0";
+    public static final String BUILD = VERSION + " (2026.12.13)";
     private static final int REQ_NOTIF = 71;
 
     private FrameLayout root, host;
@@ -179,6 +180,16 @@ public class MainActivity extends Activity implements SpeedMonitor.Listener {
         } else {
             SpeedService.stop(this);
             if (Prefs.monitorOn(this)) SpeedMonitor.get(this).start();
+        }
+        settings.refresh();
+    }
+
+    public void setStatusIconEnabled(boolean on) {
+        Prefs.setStatusIconOn(this, on);
+        if (on && (!Prefs.notifyOn(this) || !SpeedService.alive)) {
+            // The icon lives in the notification slot: turn the notification
+            // on too, which asks for the permission when Android requires it.
+            setNotificationEnabled(true);
         }
         settings.refresh();
     }

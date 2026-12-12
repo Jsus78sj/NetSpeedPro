@@ -20,7 +20,7 @@ rm -rf "$OUT"; mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 "$BT/aapt2" compile --dir "$RES" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" -I "$PLATFORM" --manifest "$MAN" \
   --java "$OUT/gen" --min-sdk-version 26 --target-sdk-version 34 \
-  --version-code 1 --version-name 1.0.0 "$OUT/res.zip"
+  --version-code 3 --version-name 1.1.0 "$OUT/res.zip"
 
 find "$SRC" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
 javac --release 8 -classpath "$PLATFORM" -d "$OUT/classes" @"$OUT/sources.txt" -Xlint:-options

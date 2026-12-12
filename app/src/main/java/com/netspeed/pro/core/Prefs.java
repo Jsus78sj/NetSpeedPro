@@ -9,6 +9,7 @@ public final class Prefs {
     private static final String K_MONITOR = "monitor_on";
     private static final String K_NOTIFY = "notify_on";
     private static final String K_INTERVAL = "interval_ms";
+    private static final String K_STATUS_ICON = "status_icon";
 
     private Prefs() {}
 
@@ -30,6 +31,15 @@ public final class Prefs {
 
     public static void setNotifyOn(Context c, boolean v) {
         sp(c).edit().putBoolean(K_NOTIFY, v).apply();
+    }
+
+    /** Show the numeric speed itself as the status-bar icon. */
+    public static boolean statusIconOn(Context c) {
+        return sp(c).getBoolean(K_STATUS_ICON, false);
+    }
+
+    public static void setStatusIconOn(Context c, boolean v) {
+        sp(c).edit().putBoolean(K_STATUS_ICON, v).apply();
     }
 
     public static int intervalMs(Context c) {
